@@ -1,0 +1,33 @@
+<hr>
+
+<h2>Fetch Gmail Emails</h2>
+<button onclick="loadEmails()">Load Emails</button>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>From</th>
+        <th>Subject</th>
+    </tr>
+    </thead>
+    <tbody id="emailTable"></tbody>
+</table>
+
+<script>
+    function loadEmails() {
+        fetch("http://localhost:8081/gmail/emails")
+            .then(res => res.json())
+            .then(data => {
+                let table = document.getElementById("emailTable");
+                table.innerHTML = "";
+
+                data.forEach(email => {
+                    let row = `<tr>
+                        <td>${email.from}</td>
+                        <td>${email.subject}</td>
+                    </tr>`;
+                    table.innerHTML += row;
+                });
+            });
+    }
+</script>

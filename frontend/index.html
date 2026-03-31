@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Metro Ticket System</title>
+</head>
+<body>
+
+<h2>Metro Ticket Booking</h2>
+
+<label>Source:</label>
+<input type="text" id="source"><br><br>
+
+<label>Destination:</label>
+<input type="text" id="destination"><br><br>
+
+<button onclick="createTicket()">Buy Ticket</button>
+
+<h3>Ticket ID:</h3>
+<p id="ticketId"></p>
+
+<hr>
+
+<h2>Enter Station</h2>
+<input type="text" id="enterId">
+<button onclick="enter()">Enter</button>
+
+<hr>
+
+<h2>Exit Station</h2>
+<input type="text" id="exitId">
+<button onclick="exitStation()">Exit</button>
+
+<script>
+
+    function createTicket() {
+        fetch('http://localhost:8081/api/ticket', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                source: document.getElementById("source").value,
+                destination: document.getElementById("destination").value
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("ticketId").innerText = data.ticketId;
+        });
+    }
+
+    function enter() {
+        let id = document.getElementById("enterId").value;
+        fetch(`http://localhost:8081/api/enter/${id}`, { method: 'POST' })
+            .then(res => res.text())
+            .then(data => alert(data));
+    }
+
+    function exitStation() {
+        let id = document.getElementById("exitId").value;
+        fetch(`http://localhost:8081/api/exit/${id}`, { method: 'POST' })
+            .then(res => res.text())
+            .then(data => alert(data));
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "stations": {
+    "A": { "price": 0 },
+    "B": { "price": 5 },
+    "C": { "price": 10 },
+    "D": { "price": 15 },
+    "E": { "price": 20 },
+    "F": { "price": 25 },
+    "G": { "price": 30 },
+    "H": { "price": 35 },
+    "I": { "price": 40 },
+    "J": { "price": 45 }
+  }
+}
