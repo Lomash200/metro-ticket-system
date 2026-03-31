@@ -1,0 +1,56 @@
+/* Gmail Table */
+.gmail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Header */
+.gmail-table th {
+    background: #28a745;
+    color: white;
+    padding: 10px;
+}
+
+/* Rows */
+.gmail-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+/* Hover */
+.gmail-table tr:hover {
+    background: #f1fff5;
+}
+
+/* Text wrap */
+.gmail-table td {
+    word-break: break-word;
+}
+
+/* Button */
+.gmail-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.gmail-btn:hover {
+    background: #1e7e34;
+}
+
+.container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}

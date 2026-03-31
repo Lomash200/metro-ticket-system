@@ -1,33 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Gmail Emails</title>
+
+    <!-- ✅ CSS LINK -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
 <hr>
 
-<h2>Fetch Gmail Emails</h2>
-<button onclick="loadEmails()">Load Emails</button>
+<div class="container">
 
-<table border="1">
-    <thead>
-    <tr>
-        <th>From</th>
-        <th>Subject</th>
-    </tr>
-    </thead>
-    <tbody id="emailTable"></tbody>
-</table>
+    <h2>Fetch Gmail Emails</h2>
+
+    <button class="gmail-btn" onclick="loadEmails()">Load Emails</button>
+
+    <table class="gmail-table">
+        <thead>
+        <tr>
+            <th>From</th>
+            <th>Subject</th>
+        </tr>
+        </thead>
+        <tbody id="emailBody"></tbody>
+    </table>
+
+</div>
 
 <script>
     function loadEmails() {
         fetch("http://localhost:8081/gmail/emails")
             .then(res => res.json())
             .then(data => {
-                let table = document.getElementById("emailTable");
+                let table = document.getElementById("emailBody");
                 table.innerHTML = "";
 
                 data.forEach(email => {
-                    let row = `<tr>
-                        <td>${email.from}</td>
-                        <td>${email.subject}</td>
-                    </tr>`;
+                    let row = `
+                        <tr>
+                            <td class="from">${email.from}</td>
+                            <td class="subject">${email.subject}</td>
+                        </tr>
+                    `;
                     table.innerHTML += row;
                 });
             });
     }
 </script>
+
+</body>
+</html>
