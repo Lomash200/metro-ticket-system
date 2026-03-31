@@ -19,7 +19,7 @@ public class GmailController {
 
         ListMessagesResponse response = service.users().messages()
                 .list("me")
-                .setMaxResults(50L)
+                .setMaxResults(20L)
                 .execute();
 
         List<Map<String, String>> result = new ArrayList<>();

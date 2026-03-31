@@ -1,11 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
     <title>Metro Ticket System</title>
 </head>
 <body>
 
 <h2>Metro Ticket Booking</h2>
+
+
+<h2>Fare Chart</h2>
+<table border="1" id="fareTable">
+    <tr>
+        <th>From</th>
+        <th>To</th>
+        <th>Price (₹)</th>
+    </tr>
+</table>
+
+<hr>
 
 <label>Source:</label>
 <input type="text" id="source"><br><br>
@@ -15,8 +29,11 @@
 
 <button onclick="createTicket()">Buy Ticket</button>
 
-<h3>Ticket ID:</h3>
-<p id="ticketId"></p>
+<h3>Ticket Details:</h3>
+<p><b>Ticket ID:</b> <span id="ticketId"></span></p>
+<p><b>Route:</b> <span id="route"></span></p>
+<p><b>Price:</b> ₹ <span id="price"></span></p>
+<p><b>Expiry:</b> <span id="expiry"></span></p>
 
 <hr>
 
@@ -31,19 +48,76 @@
 <button onclick="exitStation()">Exit</button>
 
 <script>
+    function loadFareChart() {
+
+    // stations + price (same as stations.json)
+    const stationPrices = {
+        "A": 0,
+        "B": 5,
+        "C": 15,
+        "D": 50
+    };
+
+    let table = document.getElementById("fareTable");
+
+    let stations = Object.keys(stationPrices);
+
+    for (let i = 0; i < stations.length; i++) {
+        for (let j = 0; j < stations.length; j++) {
+
+            if (i !== j) {
+                let source = stations[i];
+                let dest = stations[j];
+
+                let price = Math.abs(
+                    stationPrices[dest] - stationPrices[source]
+                );
+
+                let row = `
+                    <tr>
+                        <td>${source}</td>
+                        <td>${dest}</td>
+                        <td>₹ ${price}</td>
+                    </tr>
+                `;
+
+                table.innerHTML += row;
+            }
+        }
+    }
+}
+
+// page load pe call
+window.onload = function () {
+    loadFareChart();
+};
 
     function createTicket() {
+        let source = document.getElementById("source").value;
+        let destination = document.getElementById("destination").value;
+
         fetch('http://localhost:8081/api/ticket', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                source: document.getElementById("source").value,
-                destination: document.getElementById("destination").value
+                source: source,
+                destination: destination
             })
         })
         .then(res => res.json())
         .then(data => {
+
+            // Ticket details
             document.getElementById("ticketId").innerText = data.ticketId;
+
+            // Route (clean display)
+            document.getElementById("route").innerText =
+                `${data.source} → ${data.destination}`;
+
+            // Price (ONLY number, no duplicate ₹)
+            document.getElementById("price").innerText = data.price;
+
+            document.getElementById("expiry").innerText = data.expiryTime;
         });
     }
 
